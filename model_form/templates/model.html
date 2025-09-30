@@ -1,0 +1,42 @@
+{% extends 'index.html' %}
+
+
+{% block content %}
+{% if form %}
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Registration</th>
+            <th scope="col">Name</th>
+            <th scope="col">Father</th>
+            <th scope="col">Address</th>
+            <th scope="col">Action</th>
+            <th scope="col">Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for st in form %}
+        <tr>
+            <th >{{st.roll}} </th>
+            <td>{{st.name}}</td>
+            <td>{{st.father_name}}</td>
+            <td>{{st.address}}</td>
+            <td ><a href="{% url 'delete_student' st.roll %}" class="btn btn-danger text-white">Delete</a> </td>
+            <td ><a href="{% url 'edit_student' st.roll %}" class="btn btn-danger text-white">Update</a> </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% load crispy_forms_tags %}
+<div>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form|crispy}}
+        <input class="btn btn-primary" type="submit" value="Submit">
+    </form>
+</div>
+
+
+
+{% endblock %}
